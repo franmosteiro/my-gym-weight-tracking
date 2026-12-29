@@ -1,0 +1,9 @@
+inherit_gem:
+  sequra-style:
+    - default.yml
+
+AllCops:
+  Exclude:
+    - bin/**/*
+    - db/schema.rb
+    - vendor/**/*

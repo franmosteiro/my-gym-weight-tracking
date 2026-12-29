@@ -1,0 +1,12 @@
+.DS_Store
+/.bundle
+/vendor/bundle
+/log/*
+/tmp/*
+/storage/*
+!/storage/.keep
+/config/*.key
+/.env*
+/app/assets/builds/*
+!/app/assets/builds/.keep
+/public/assets

@@ -1,0 +1,88 @@
+@import "tailwindcss" source(none);
+@source "../../views";
+@source "../../javascript";
+@plugin "./daisyui.mjs" {
+  themes: false;
+}
+@plugin "./daisyui-theme.mjs" {
+  name: "dia";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f1f2f4;
+  --color-base-300: #dfe1e6;
+  --color-base-content: #16181d;
+  --color-primary: #1d4ed8;
+  --color-primary-content: #ffffff;
+  --color-secondary: #16181d;
+  --color-secondary-content: #ffffff;
+  --color-accent: #f2b51c;
+  --color-accent-content: #201600;
+  --color-neutral: #16181d;
+  --color-neutral-content: #ffffff;
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+  --color-error: #b91c1c;
+  --color-error-content: #ffffff;
+  --radius-box: 1.25rem;
+  --radius-field: 0.875rem;
+  --radius-selector: 999px;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+@plugin "./daisyui-theme.mjs" {
+  name: "noche";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #1b1d22;
+  --color-base-200: #101114;
+  --color-base-300: #31343c;
+  --color-base-content: #f0f1f3;
+  --color-primary: #7aa7ff;
+  --color-primary-content: #0a1530;
+  --color-secondary: #f0f1f3;
+  --color-secondary-content: #16181d;
+  --color-accent: #f7c545;
+  --color-accent-content: #201600;
+  --color-neutral: #f0f1f3;
+  --color-neutral-content: #16181d;
+  --color-success: #5fd08a;
+  --color-success-content: #05240f;
+  --color-error: #ff8a84;
+  --color-error-content: #330503;
+  --radius-box: 1.25rem;
+  --radius-field: 0.875rem;
+  --radius-selector: 999px;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@layer base {
+  h1 {
+    @apply text-3xl font-extrabold tracking-tight;
+  }
+  h2 {
+    @apply text-lg font-bold;
+  }
+}
+
+@utility panel {
+  @apply rounded-box bg-base-100 p-5 shadow-sm;
+}
+@utility quiet {
+  color: color-mix(in oklab, var(--color-base-content) 68%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::view-transition-group(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

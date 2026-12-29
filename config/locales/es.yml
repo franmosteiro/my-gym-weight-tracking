@@ -1,0 +1,31 @@
+es:
+  access:
+    local_only: Arranca el servidor con APP_PASSWORD para entrar desde otro dispositivo.
+  workouts:
+    saved: Clase guardada
+    destroyed: Clase borrada
+  results:
+    saved: Pesos guardados
+  marks:
+    saved: Marca guardada
+    destroyed: Marca borrada
+  date:
+    formats:
+      weekday: "%A, %-d de %B"
+      short_with_year: "%-d %b %Y"
+  activerecord:
+    attributes:
+      mark:
+        kg: Peso
+        reps: Repeticiones
+        exercise: Ejercicio
+      workout:
+        date: Fecha
+        week: Semana
+      workout/items:
+        exercise: Ejercicio
+        sets: Series
+        pct: Porcentaje
+      workout_set:
+        kg: Peso
+        reps: Repeticiones
