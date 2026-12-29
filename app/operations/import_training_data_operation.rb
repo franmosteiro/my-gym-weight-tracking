@@ -16,9 +16,9 @@ class ImportTrainingDataOperation < ApplicationOperation
   end
 
   def import_exercise(row, position)
+    main_exercise = Exercise.find_by(slug: row[:main_lift])
     Exercise
-      .create_with(**row.slice(:name, :alias, :equip, :how,
-:main), position:, main_exercise: Exercise.find_by(slug: row[:main_lift]))
+      .create_with(**row.slice(:name, :alias, :equip, :how, :main, :main_percentage), position:, main_exercise:)
       .find_or_create_by!(slug: row.fetch(:id))
   end
 

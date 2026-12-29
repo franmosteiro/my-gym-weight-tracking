@@ -2,7 +2,8 @@
 
 class ExercisesController < ApplicationController
   def index
-    @exercises = Exercise.includes(:marks, :main_exercise).order(:position).map { |exercise| ExercisePresenter.new(exercise:) }
+    exercises = Exercise.includes(:marks, main_exercise: :marks).order(:position)
+    @exercises = exercises.map { |exercise| ExercisePresenter.new(exercise:) }
   end
 
   def show
@@ -29,6 +30,6 @@ class ExercisesController < ApplicationController
   end
 
   def exercise_params
-    params.expect(exercise: [:main_exercise_id])
+    params.expect(exercise: [:main_exercise_id, :main_percentage])
   end
 end

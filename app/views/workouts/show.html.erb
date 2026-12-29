@@ -7,7 +7,7 @@
 <% @record_candidates.each do |candidate| %>
   <section class="rounded-box bg-accent p-5 text-accent-content">
     <h2>Posible récord en <%= candidate.exercise.name.downcase_first %></h2>
-    <p class="mb-3"><%= candidate.reps %> × <%= KgFormatter.call(kg: candidate.kg) %> equivale a un 1RM de <strong><%= KgFormatter.call(kg: candidate.one_rep_max, precision: 1) %></strong>. Ahora tienes <%= KgFormatter.call(kg: candidate.current_one_rep_max, precision: 1) %>.</p>
+    <p class="mb-3"><%= candidate.reps %> × <%= KgFormatter.call(kg: candidate.kg) %> equivale a un 1RM de <strong><%= KgFormatter.call(kg: candidate.one_rep_max, precision: 1) %></strong>. Ahora tus porcentajes salen de <%= KgFormatter.call(kg: candidate.current_one_rep_max, precision: 1) %>.</p>
     <%= button_to "Guardar como marca", marks_path, class: "btn btn-neutral", params: { exercise_name: candidate.exercise.name, mark: { kind: :rm, reps: candidate.reps, kg: candidate.kg, date: @workout.date } } %>
   </section>
 <% end %>

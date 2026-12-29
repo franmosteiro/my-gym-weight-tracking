@@ -7,10 +7,14 @@ class Exercise < ApplicationRecord
 
   validates :slug, :name, presence: true, uniqueness: true
   validates :main_exercise_id, absence: true, if: :main?
+  validates :main_percentage, numericality: { in: 1..300 }
 
   scope :main_lifts, -> { where(main: true).order(:position) }
   scope :trained_by_percentage, lambda {
-    where(id: Mark.rm.select(:exercise_id)).or(where.not(main_exercise_id: nil)).order(:position)
+    where(main_exercise_id: nil, id: Mark.rm.select(:exercise_id))
+      .or(where(id: Mark.rm.where.not(date: nil).select(:exercise_id)))
+      .or(where(main_exercise_id: Mark.rm.select(:exercise_id)))
+      .order(:position)
   }
 
   def known_as
@@ -18,14 +22,27 @@ class Exercise < ApplicationRecord
   end
 
   def training_maxes
-    TrainingMaxesCalculator.call(marks: (main_exercise || self).marks)
+    TrainingMaxesCalculator.call(marks: up_to_date_marks).presence || estimated_training_maxes
   end
 
   def training_one_rep_max
     training_maxes.first&.one_rep_max
   end
 
-  def own_one_rep_max
-    TrainingMaxesCalculator.call(marks:).first&.one_rep_max
+  def estimated?
+    training_maxes.any? { |training_max| training_max.mark.nil? }
+  end
+
+  private
+
+  def up_to_date_marks
+    main_exercise ? marks.select(&:date) : marks
+  end
+
+  def estimated_training_maxes
+    main_one_rep_max = main_exercise&.training_one_rep_max
+    return [] if main_one_rep_max.nil?
+
+    [TrainingMaxesCalculator::TrainingMax.new(mark: nil, one_rep_max: main_one_rep_max * main_percentage.to_f / 100)]
   end
 end

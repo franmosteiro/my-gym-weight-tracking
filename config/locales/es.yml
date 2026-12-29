@@ -20,6 +20,8 @@ es:
       exercise:
         name: Nombre
         main_exercise: Principal
+        main_exercise_id: Principal
+        main_percentage: Porcentaje del principal
       mark:
         kg: Peso
         reps: Repeticiones

@@ -50,6 +50,15 @@ RSpec.describe "Workouts" do
     expect(response.body).to include("Posible récord en sentadilla", "3 × 110 kg")
   end
 
+  it "suggests a record that beats the estimate of a linked exercise" do
+    items_attributes["0"][:exercise_name] = "Hip thrust"
+    workout = plan_workout
+    record_results(workout, first_kg: 160)
+    follow_redirect!
+
+    expect(response.body).to include("Posible récord en hip thrust")
+  end
+
   it "suggests nothing when the record still stands" do
     workout = plan_workout
     record_results(workout, first_kg: 100)

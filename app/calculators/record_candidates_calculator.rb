@@ -17,7 +17,7 @@ class RecordCandidatesCalculator < ApplicationCalculator
   private
 
   def candidate(exercise, items)
-    current = exercise.own_one_rep_max
+    current = exercise.training_one_rep_max
     best = items.flat_map(&:done_sets).select { |set| reliable?(set) }.max_by(&:one_rep_max)
     return if current.nil? || best.nil? || best.one_rep_max <= current
 

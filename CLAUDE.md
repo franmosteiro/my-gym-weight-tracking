@@ -7,9 +7,9 @@ Este chat sirve solo para mejorar la app. Las clases, los pesos y las marcas los
 ## Porcentajes
 
 - El RM de sentadilla, press banca y peso muerto se calcula con Epley desde el último 3RM.
-- Los ejercicios con `main_lift` usan tal cual el RM de su principal: hip thrust usa el de peso muerto. Lo decidió el usuario; no propongas proporciones ni excepciones.
+- Los ejercicios con `main_lift` estiman su RM con `main_percentage` del RM de su principal. Los porcentajes parten de datos publicados, bajados donde las notas del usuario quedan claramente por debajo. Los aprobó el usuario.
+- Un récord propio con fecha manda sobre la estimación. Las marcas sin fecha de esos ejercicios son solo historial.
 - Sin `main_lift`, el % va sobre el RM propio o, si no hay, sobre el principal de la clase.
-- El RM propio de un ejercicio vinculado solo sirve para su progreso y para avisar de récords.
 
 ## Datos
 

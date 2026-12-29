@@ -3,7 +3,7 @@
 App personal para llevar clases de fuerza, marcas y pesos por porcentaje. Rails 8, SQLite, Hotwire, Tailwind y daisyUI.
 
 - **Calcular:** peso y discos por lado para cualquier % del RM.
-- **Ejercicios vinculados:** los secundarios usan el RM de su principal (sentadilla, press banca o peso muerto). Se cambia en la ficha de cada uno.
+- **Ejercicios vinculados:** los secundarios estiman su RM con un % del de su principal (sentadilla, press banca o peso muerto) hasta que guardas un récord propio. Se cambia en la ficha de cada uno.
 - **Clases:** primero los ejercicios, después los pesos. Avisa si hay un posible récord.
 - **Progreso:** evolución, mejora y ritmo mensual de cada ejercicio.
 
