@@ -45,9 +45,14 @@ class CalculatorPresenter
     BarLoadCalculator.call(exact_kg:, bar:, step:)
   end
 
+  def main_lift_text
+    "#{KgFormatter.call(kg: exercise.main_percentage, unit: " %")} de #{exercise.main_exercise.name.downcase_first}"
+  end
+
   def base_label(training_max)
     mark = training_max.mark
     one_rep_max = KgFormatter.call(kg: training_max.one_rep_max, precision: 1)
+    return "1RM #{one_rep_max} · #{main_lift_text}" if mark.nil?
     return "1RM #{one_rep_max} · anotado" if mark.reps == 1
 
     "1RM #{one_rep_max} · Epley desde #{mark.reps}RM de #{KgFormatter.call(kg: mark.kg)}"

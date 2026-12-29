@@ -2,7 +2,15 @@
 
 App Rails personal. Responde en español; la interfaz va en español y el código en inglés.
 
-## Registrar una clase: dos entradas
+La app es la vía principal para registrar clases. El chat es una alternativa mientras la app no lea fotos.
+
+## Porcentajes
+
+- Los RM de sentadilla, press banca y peso muerto se calculan con Epley desde el último 3RM.
+- Los demás ejercicios con % se estiman con `main_lift` y `main_percentage`: hip thrust es el 122 % de peso muerto. Los valores iniciales salen de las proporciones de las notas del usuario.
+- Un récord propio con fecha manda sobre la estimación. Las marcas sin fecha de esos ejercicios son solo historial.
+
+## Registrar una clase por chat: dos entradas
 
 La base de datos está en el ordenador del usuario y no en git, así que las clases que llegan por chat se escriben en `db/import/workouts/<fecha>.json`:
 

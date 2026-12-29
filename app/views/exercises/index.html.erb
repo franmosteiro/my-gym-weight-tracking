@@ -5,9 +5,9 @@
 </header>
 <section class="grid grid-cols-3 gap-2">
   <% @exercises.select(&:main).each do |exercise| %>
-    <%= link_to exercise_path(exercise.slug), class: "panel flex flex-col p-4 transition active:scale-[.98]" do %>
+    <%= link_to exercise_path(exercise.slug), class: "panel flex flex-col p-3 transition active:scale-[.98]" do %>
       <span class="quiet text-sm"><%= exercise.name %></span>
-      <strong class="mt-auto text-2xl tabular-nums"><%= exercise.headline %></strong>
+      <strong class="mt-auto text-xl whitespace-nowrap tabular-nums"><%= exercise.headline %></strong>
       <% if exercise.improvement %><span class="text-sm font-semibold text-success"><%= exercise.improvement %></span><% end %>
     <% end %>
   <% end %>

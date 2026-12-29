@@ -24,8 +24,12 @@ class ImportTrainingDataOperation < ApplicationOperation
 
   def import_exercise(row, position)
     Exercise
-      .create_with(**row.slice(:name, :alias, :equip, :how, :main), uses_rm: row.fetch(:rm, false), position:)
+      .create_with(**row.slice(:name, :alias, :equip, :how, :main), uses_rm: row.fetch(:rm, false), position:, **main_lift(row))
       .find_or_create_by!(slug: row.fetch(:id))
+  end
+
+  def main_lift(row)
+    { main_exercise: Exercise.find_by(slug: row[:main_lift]), main_percentage: row[:main_percentage] }
   end
 
   def import_mark(row)

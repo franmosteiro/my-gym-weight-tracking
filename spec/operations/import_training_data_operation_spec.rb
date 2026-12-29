@@ -7,7 +7,7 @@ RSpec.describe ImportTrainingDataOperation do
     described_class.call
 
     expect { described_class.call }.not_to(change { [Exercise.count, Mark.count] })
-    expect(Exercise.find_by!(slug: "sentadilla").current_one_rep_max).to eq(118)
+    expect(Exercise.find_by!(slug: "sentadilla").current_one_rep_max).to be_within(0.1).of(116.6)
   end
 
   context "with a workout file" do

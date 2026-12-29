@@ -3,15 +3,18 @@
   <div>
     <h1><%= @exercise.name %></h1>
     <p class="quiet"><%= [@exercise.equip, @exercise.how].compact_blank.join(". ").upcase_first %></p>
+    <% unless @exercise.main %>
+      <p class="text-sm"><%= @exercise.main_lift_text %> · <%= link_to "Cambiar", edit_exercise_path(@exercise.slug), class: "link inline-block py-2 font-semibold" %></p>
+    <% end %>
   </div>
   <%= link_to "Nueva marca", new_mark_path(exercise_name: @exercise.name), class: "btn btn-primary shrink-0" %>
 </header>
 <% if @exercise.points.any? %>
   <section class="panel flex flex-col gap-5">
     <dl class="grid grid-cols-3 gap-3 tabular-nums">
-      <div><dt class="quiet text-sm"><%= @exercise.headline_label %></dt><dd class="text-2xl font-extrabold"><%= @exercise.headline %></dd></div>
-      <div><dt class="quiet text-sm">Mejora</dt><dd class="text-2xl font-extrabold"><%= @exercise.improvement || "—" %></dd><dd class="quiet text-sm"><%= @exercise.improvement_percentage %></dd></div>
-      <div><dt class="quiet text-sm">Al mes</dt><dd class="text-2xl font-extrabold"><%= @exercise.pace || "—" %></dd><% unless @exercise.pace %><dd class="quiet text-sm">Con 3 fechas</dd><% end %></div>
+      <div><dt class="quiet text-sm"><%= @exercise.headline_label %></dt><dd class="text-xl font-extrabold whitespace-nowrap"><%= @exercise.headline %></dd></div>
+      <div><dt class="quiet text-sm">Mejora</dt><dd class="text-xl font-extrabold whitespace-nowrap"><%= @exercise.improvement || "—" %></dd><dd class="quiet text-sm"><%= @exercise.improvement_percentage %></dd></div>
+      <div><dt class="quiet text-sm">Al mes</dt><dd class="text-xl font-extrabold whitespace-nowrap"><%= @exercise.pace || "—" %></dd><% unless @exercise.pace %><dd class="quiet text-sm">Con 3 fechas</dd><% end %></div>
     </dl>
     <% if @exercise.points.many? %>
       <div class="relative" data-controller="chart" data-chart-points-value="<%= @exercise.chart_points.to_json %>" data-chart-trend-value="<%= @exercise.chart_trend.to_a.to_json %>">

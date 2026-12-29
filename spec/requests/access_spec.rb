@@ -36,7 +36,7 @@ RSpec.describe "Access" do
 
   it "renders every page" do
     pages = [workouts_path, new_workout_path, exercises_path, new_mark_path, "/manifest.json", "/service-worker.js"]
-    pages += Exercise.pluck(:slug).map { |slug| exercise_path(slug) }
+    pages += Exercise.pluck(:slug).flat_map { |slug| [exercise_path(slug), edit_exercise_path(slug)] }
 
     statuses = pages.index_with { |page| get(page) }
 

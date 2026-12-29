@@ -3,7 +3,7 @@
 class ExercisePresenter
   private attr_reader(:exercise)
 
-  delegate :name, :slug, :main, :how, :equip, :to_param, to: :exercise
+  delegate :name, :slug, :main, :main_exercise, :how, :equip, :to_param, to: :exercise
 
   def initialize(exercise:)
     @exercise = exercise
@@ -14,7 +14,7 @@ class ExercisePresenter
   end
 
   def by_one_rep_max?
-    exercise.current_one_rep_max.present?
+    exercise.marks.any?(&:rm?)
   end
 
   def headline
@@ -24,7 +24,15 @@ class ExercisePresenter
   end
 
   def headline_label
-    by_one_rep_max? ? "1RM" : "Último peso"
+    return "Último peso" unless by_one_rep_max?
+
+    exercise.estimated? ? "1RM estimado" : "1RM"
+  end
+
+  def main_lift_text
+    return "Sin principal: su % necesita un récord propio" unless main_exercise
+
+    "#{KgFormatter.call(kg: exercise.main_percentage, unit: " %")} de #{main_exercise.name.downcase_first}"
   end
 
   def points
