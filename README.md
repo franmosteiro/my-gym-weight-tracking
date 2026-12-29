@@ -1,30 +1,30 @@
 # Mis pesos
 
-App personal para llevar clases de fuerza, marcas y pesos por porcentaje. Rails 8, SQLite, Hotwire, Tailwind y daisyUI.
+A personal app to track strength classes, records and percentage-based loads. Rails 8, SQLite, Hotwire, Tailwind and daisyUI. The interface is in Spanish.
 
-- **Calcular:** peso y discos por lado para cualquier % del RM.
-- **Ejercicios vinculados:** los secundarios estiman su RM con un % del de su principal (sentadilla, press banca o peso muerto) hasta que guardas un récord propio. Se cambia en la ficha de cada uno.
-- **Clases:** primero los ejercicios, después los pesos. Avisa si hay un posible récord.
-- **Foto de la clase:** se reduce en el navegador a unos cientos de KB y se guarda en la base de datos, junto a la clase.
-- **Progreso:** evolución, mejora y ritmo mensual de cada ejercicio.
+- **Calculator:** the load and the plates per side for any percentage of a one rep max (RM).
+- **Linked exercises:** secondary lifts estimate their RM as a percentage of their main lift (squat, bench press or deadlift) until you save a record of their own. You can change it on each exercise page.
+- **Classes:** first the exercises, then the weights. The app points out possible records.
+- **Class photo:** the browser shrinks it to a few hundred KB and the database keeps it with the class.
+- **Progress:** history, improvement and monthly pace of each exercise.
 
-## Arrancar
+## Getting started
 
-Necesita Ruby (versión en `.ruby-version`).
-
-```sh
-bin/setup    # instala, crea la base de datos, importa las marcas y arranca en http://localhost:3000
-```
-
-Las siguientes veces, `bin/dev`. Para entrar desde otro dispositivo de la misma red hace falta contraseña:
+You need Ruby (see `.ruby-version`).
 
 ```sh
-APP_PASSWORD=la-que-quieras bin/dev -b 0.0.0.0
+bin/setup    # installs, creates the database, imports the marks and starts at http://localhost:3000
 ```
 
-Los datos y las fotos están en `storage/development.sqlite3`. Ese archivo no va a git: haz copia de él.
+After that, use `bin/dev`. Other devices on the same network need a password:
 
-## Comprobar
+```sh
+APP_PASSWORD=choose-one bin/dev -b 0.0.0.0
+```
+
+Data and photos live in `storage/development.sqlite3`. That file is not in git, so back it up.
+
+## Checks
 
 ```sh
 bin/rails spec

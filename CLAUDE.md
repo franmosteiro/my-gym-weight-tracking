@@ -1,49 +1,49 @@
 # Mis pesos
 
-App Rails personal. Responde en español; la interfaz va en español y el código en inglés.
+A personal Rails app. Reply to the user in Spanish. The interface is in Spanish; code and Markdown files are in English.
 
-Este chat sirve solo para mejorar la app. Las clases, los pesos y las marcas los mete el usuario en ella.
+This chat is only for improving the app. The user enters classes, weights and records in the app.
 
-## Porcentajes
+## Percentages
 
-- El RM de sentadilla, press banca y peso muerto se calcula con Epley desde el último 3RM.
-- Los ejercicios con `main_lift` estiman su RM con `main_percentage` del RM de su principal. Los porcentajes parten de datos publicados, bajados donde las notas del usuario quedan claramente por debajo. Los aprobó el usuario.
-- Un récord propio con fecha manda sobre la estimación. Las marcas sin fecha de esos ejercicios son solo historial.
-- Sin `main_lift`, el % va sobre el RM propio o, si no hay, sobre el principal de la clase.
+- The RM of squat, bench press and deadlift comes from the latest 3RM with Epley.
+- Exercises with a `main_lift` estimate their RM as `main_percentage` of the RM of that lift. The percentages start from published data, lowered where the user's notes are clearly below it. The user approved them.
+- A dated record of the exercise itself replaces the estimate. Undated marks of those exercises are only history.
+- Without a `main_lift`, the percentage applies to the exercise's own RM or, if it has none, to the main lift of the class.
 
-## Datos
+## Data
 
-- `db/import` es la carga inicial de ejercicios y marcas. Los datos vivos están en la base de datos del usuario, que no va a git.
-- `db/import/original-notes.md` es la fuente de las marcas sin fecha. No se edita.
-- El repo es público: nada de fotos, nombre del gimnasio ni datos de otras personas.
+- `db/import` is the initial load of exercises and marks. Live data is in the user's database, which is not in git.
+- `db/import/original-notes.md` is the source of the undated marks. Do not change its figures.
+- The repository is public: no photos, gym name or other people's data.
 
-## Fotos
+## Photos
 
-- `photo_controller.js` reduce la foto a 1600 px y unos 400 KB antes de subirla, y así también pierde la ubicación. El servidor rechaza lo que no sea un JPEG de menos de 1 MB.
-- Se guarda en `workout_photos`, dentro de SQLite: la copia de seguridad es un solo archivo.
-- La app no lee la foto. El usuario apunta los ejercicios con ella a la vista. No añadas API de pago sin que lo pida.
+- `photo_controller.js` shrinks the photo to 1600 px and about 400 KB before the upload, which also drops its location. The server rejects anything other than a JPEG under 1 MB.
+- `workout_photos` keeps it inside SQLite, so the backup is a single file.
+- The app does not read the photo yet. The user types the exercises with the photo in view. Do not add paid APIs unless asked.
 
-## Plan propio
+## Training plan
 
-El objetivo final es que el usuario entrene sin clases dirigidas. Con al menos un ciclo de 6 semanas registrado (unas 12 clases), la app debe proponer un plan basado en lo registrado: ejercicios, volumen, porcentajes por semana y progresión. Esa sección todavía no existe.
+The final goal is for the user to train without group classes. Once at least one 6-week cycle is logged (about 12 classes), the app should propose a plan based on it: exercises, volume, percentages per week and progression. That section does not exist yet.
 
-## Código
+## Code
 
-- Sin comentarios en Ruby ni en JavaScript: si algo necesita explicación, extrae un método con buen nombre.
-- `# frozen_string_literal: true` en cada archivo Ruby.
-- Escrituras en `app/operations` (`VerbNounOperation`, devuelve `Success` o `Failure`), cálculos en `app/calculators`, consultas en `app/queries`, lógica de vista en `app/presenters`. Sin helpers.
-- Sin guardas para estados imposibles ni opciones que nadie usa.
-- RuboCop con `sequra-style`: se corrige la ofensa, nunca se desactiva el cop.
-- RSpec: cada ejemplo se llama como el comportamiento que prueba y no depende de la fecha.
-- Interactividad con Turbo y Stimulus. Sin React ni paso de compilación de JavaScript.
+- No comments in Ruby or JavaScript: if something needs explaining, extract a well-named method.
+- `# frozen_string_literal: true` in every Ruby file.
+- Writes go in `app/operations` (`VerbNounOperation`, returns `Success` or `Failure`), calculations in `app/calculators`, queries in `app/queries`, view logic in `app/presenters`. No helpers.
+- No guards for impossible states and no options nobody uses.
+- RuboCop with `sequra-style`: fix the offense, never disable the cop.
+- RSpec: name each example after the behaviour it checks, and do not depend on the date.
+- Interactivity with Turbo and Stimulus. No React and no JavaScript build step.
 
 ## Commits
 
-`type(scope): summary` en inglés, imperativo, 72 caracteres como máximo y un solo tema por commit.
+`type(scope): summary` in English, imperative, 72 characters at most and one topic per commit.
 
-Trunk based: los commits van directos a `main`, sin ramas ni pull requests. Si la sesión no permite subir a `main`, dilo y no dejes ramas abiertas sin avisar.
+Trunk based: commits go straight to `main`, without branches or pull requests. If the session cannot push to `main`, say so and do not leave branches open without telling the user.
 
-Cada commit lleva como coautores al usuario y a Claude:
+Every commit has the user and Claude as co-authors:
 
 ```
 Co-Authored-By: franmosteiro <472981+franmosteiro@users.noreply.github.com>
