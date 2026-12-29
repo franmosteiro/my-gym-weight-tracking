@@ -31,7 +31,13 @@ This chat is only for improving the app. The user enters classes, weights and re
 
 ## Training plan
 
-The final goal is for the user to train without group classes. Once at least one 6-week cycle is logged (about 12 classes), the app should propose a plan based on it: exercises, volume, percentages per week and progression. That section does not exist yet.
+The final goal is for the user to train without group classes. The app does not compute the plan: once two or three 6-week cycles are logged, an LLM reads an export of the database and proposes it, like a coach.
+
+- No section, no generator and no new tables until then. What makes the plan possible is logged classes, not more columns.
+- The export is still to be written. One read-only JSON of the whole database, not a Markdown copy of it: the tables already hold more structure than prose would.
+- The coach reads the planned `workout_items` against the lifted `workout_sets`, the RM history in `marks` and the links between exercises.
+- It must not stick to the exercises already tried. It proposes new ones with their reps and loads, and `exercises.equip` keeps those proposals to the gear the user has.
+- A cycle ends where `workouts.week` goes back to 1, so it needs no column of its own.
 
 ## Code
 
