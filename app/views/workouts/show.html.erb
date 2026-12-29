@@ -1,0 +1,36 @@
+<% presenter = WorkoutPresenter.new(workout: @workout) %>
+<% content_for :title, presenter.title %>
+<header>
+  <h1><%= presenter.title %></h1>
+  <p class="quiet"><%= presenter.subtitle %></p>
+</header>
+<% @record_candidates.each do |candidate| %>
+  <section class="rounded-box bg-accent p-5 text-accent-content">
+    <h2>Posible récord en <%= candidate.exercise.name.downcase_first %></h2>
+    <p class="mb-3"><%= candidate.reps %> × <%= KgFormatter.call(kg: candidate.kg) %> equivale a un 1RM de <strong><%= KgFormatter.call(kg: candidate.one_rep_max, precision: 1) %></strong>. Ahora tienes <%= KgFormatter.call(kg: candidate.current_one_rep_max, precision: 1) %>.</p>
+    <%= button_to "Guardar como marca", marks_path, class: "btn btn-neutral", params: { exercise_name: candidate.exercise.name, mark: { kind: :rm, reps: candidate.reps, kg: candidate.kg, date: @workout.date } } %>
+  </section>
+<% end %>
+<% if @workout.notes.present? %><p class="panel whitespace-pre-line"><%= @workout.notes %></p><% end %>
+<ul class="panel divide-y divide-base-300 py-2">
+  <% @workout.items.each do |item| %>
+    <li class="py-3">
+      <div class="flex items-start justify-between gap-4"><div>
+        <%= link_to item.exercise.name, exercise_path(item.exercise.slug), class: "font-bold" %>
+        <p class="quiet text-sm"><%= [item.block.presence, presenter.plan_text(item).presence].compact.join(" · ") %></p>
+      </div>
+      <% if item.target && item.done_sets.empty? %><strong class="whitespace-nowrap text-xl tabular-nums"><%= KgFormatter.call(kg: item.target) %></strong><% end %>
+      </div>
+      <% if item.done_sets.any? %>
+        <ul class="mt-2 flex flex-wrap gap-2 tabular-nums">
+          <% presenter.result_texts(item).each do |result| %><li class="rounded-lg bg-base-200 px-3 py-1 font-semibold"><%= result %></li><% end %>
+        </ul>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
+<div class="flex flex-wrap gap-2">
+  <%= link_to @workout.planned? ? "Apuntar pesos" : "Corregir pesos", edit_workout_results_path(@workout), class: ["btn grow", "btn-primary": @workout.planned?] %>
+  <%= link_to "Editar ejercicios", edit_workout_path(@workout), class: "btn grow" %>
+  <%= button_to "Borrar", @workout, method: :delete, class: "btn btn-ghost text-error", data: { turbo_confirm: "¿Borrar esta clase?" } %>
+</div>

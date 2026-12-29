@@ -1,0 +1,24 @@
+<% presenter = WorkoutPresenter.new(workout: @workout) %>
+<% content_for :title, "Apuntar pesos" %>
+<header>
+  <h1>Apuntar pesos</h1>
+  <p class="quiet"><%= presenter.title %></p>
+</header>
+<%= form_with url: workout_results_path(@workout), method: :patch, class: "flex flex-col gap-4" do |form| %>
+  <% @prefill.each do |item, rows| %>
+    <fieldset class="panel" data-controller="rows">
+      <legend class="contents"><span class="text-lg font-bold"><%= item.exercise.name %></span></legend>
+      <p class="quiet mb-3 text-sm">
+        <%= presenter.plan_text(item) %>
+        <% last_kg = LastKgFinder.find(exercise: item.exercise) %>
+        <% if last_kg %><span class="block">Último peso: <%= KgFormatter.call(kg: last_kg) %></span><% end %>
+      </p>
+      <div data-rows-target="list" class="flex flex-col gap-2">
+        <% rows.each_with_index do |row, index| %><%= render "set_fields", name: "results[#{item.id}][#{index}]", reps: row.reps, kg: row.kg %><% end %>
+      </div>
+      <template data-rows-target="template"><%= render "set_fields", name: "results[#{item.id}][NEW_ROW]", reps: nil, kg: nil %></template>
+      <button type="button" class="btn btn-sm mt-3 min-h-11" data-action="rows#add">Añadir serie</button>
+    </fieldset>
+  <% end %>
+  <%= form.submit "Guardar pesos", class: "btn btn-primary btn-lg" %>
+<% end %>

@@ -1,0 +1,31 @@
+<%= turbo_frame_tag "load", class: "flex flex-col gap-4" do %>
+  <div aria-live="polite">
+    <p class="text-7xl font-black tracking-tighter tabular-nums"><%= KgFormatter.call(kg: calculator.load.total, unit: "") %><span class="ml-2 text-2xl font-semibold tracking-normal">kg</span></p>
+    <p class="quiet mt-1 text-sm">Exacto: <%= KgFormatter.call(kg: calculator.load.exact, precision: 1) %></p>
+  </div>
+  <%= render "barbell", plates: calculator.load.plates %>
+  <p>
+    <% if calculator.load.plates.any? %>
+      Por lado: <strong><%= calculator.load.plates.map { |plate| KgFormatter.call(kg: plate, unit: "") }.join(" + ") %></strong>
+    <% else %>
+      Solo la barra
+    <% end %>
+  </p>
+  <details class="collapse-arrow collapse border border-base-300">
+    <summary class="collapse-title font-semibold">Todos los porcentajes</summary>
+    <div class="collapse-content px-2">
+      <table class="table tabular-nums">
+        <thead><tr><th>%</th><th>Por lado</th><th class="text-right">Total</th></tr></thead>
+        <tbody>
+          <% calculator.table.each do |percentage, load| %>
+            <tr class="<%= "font-bold text-primary" if percentage == calculator.percentage %>">
+              <td><button type="button" class="btn btn-ghost btn-sm min-h-11 px-2" data-action="percentage#choose" data-percentage-value-param="<%= percentage %>"><%= percentage %> %</button></td>
+              <td class="align-middle"><%= load.plates.map { |plate| KgFormatter.call(kg: plate, unit: "") }.join(" + ").presence || "Solo barra" %></td>
+              <td class="whitespace-nowrap text-right align-middle"><%= KgFormatter.call(kg: load.total) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </details>
+<% end %>

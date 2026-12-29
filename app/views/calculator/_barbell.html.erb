@@ -1,0 +1,8 @@
+<svg viewBox="0 0 220 100" preserveAspectRatio="xMinYMid" class="h-28 w-full" aria-hidden="true">
+  <g transform="translate(0 -6)">
+    <rect x="0" y="53" width="40" height="6" fill="#8d9296"/>
+    <rect x="40" y="44" width="7" height="24" rx="2" fill="#6f7478"/>
+    <rect x="47" y="50" width="165" height="12" rx="3" fill="#a9adb1"/>
+    <% BarbellPresenter.new(plates:).rectangles.each do |rectangle| %><%= tag.rect(**rectangle, rx: 3, stroke: "#0005", "stroke-width": 0.75) %><% end %>
+  </g>
+</svg>

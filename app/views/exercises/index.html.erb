@@ -1,0 +1,28 @@
+<% content_for :title, "Progreso" %>
+<header class="flex items-center justify-between gap-4">
+  <h1>Progreso</h1>
+  <%= link_to "Nueva marca", new_mark_path, class: "btn btn-primary" %>
+</header>
+<section class="grid grid-cols-3 gap-2">
+  <% @exercises.select(&:main).each do |exercise| %>
+    <%= link_to exercise_path(exercise.slug), class: "panel flex flex-col p-4 transition active:scale-[.98]" do %>
+      <span class="quiet text-sm"><%= exercise.name %></span>
+      <strong class="mt-auto text-2xl tabular-nums"><%= exercise.headline %></strong>
+      <% if exercise.improvement %><span class="text-sm font-semibold text-success"><%= exercise.improvement %></span><% end %>
+    <% end %>
+  <% end %>
+</section>
+<section data-controller="search" class="flex flex-col gap-3">
+  <input type="search" class="input input-lg w-full text-base" placeholder="Buscar ejercicio" aria-label="Buscar ejercicio" data-action="input->search#filter">
+  <ul class="panel divide-y divide-base-300 py-1">
+    <% @exercises.each do |exercise| %>
+      <li data-search-target="item" data-search-text="<%= exercise.search_text %>">
+        <%= link_to exercise_path(exercise.slug), class: "flex min-h-14 items-center justify-between gap-4 py-2" do %>
+          <span class="font-semibold"><%= exercise.name %></span>
+          <span class="quiet shrink-0 text-right text-sm tabular-nums"><%= [("1RM" if exercise.by_one_rep_max?), exercise.headline].compact.join(" ") %></span>
+        <% end %>
+      </li>
+    <% end %>
+    <li data-search-target="empty" class="quiet py-4" hidden>Ningún ejercicio coincide.</li>
+  </ul>
+</section>

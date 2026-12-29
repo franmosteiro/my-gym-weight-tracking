@@ -1,0 +1,3 @@
+<datalist id="exercise-names">
+  <% Exercise.order(:position).pluck(:name).each do |name| %><option value="<%= name %>"></option><% end %>
+</datalist>

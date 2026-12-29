@@ -1,0 +1,22 @@
+<% content_for :title, "Clases" %>
+<header class="flex items-center justify-between gap-4">
+  <h1>Clases</h1>
+  <%= link_to "Nueva clase", new_workout_path, class: "btn btn-primary" %>
+</header>
+<% if @workouts.empty? %>
+  <section class="panel">
+    <h2>Todavía no hay clases</h2>
+    <p class="quiet mt-1">Apunta los ejercicios al llegar y los pesos al terminar.</p>
+  </section>
+<% end %>
+<% @workouts.each do |workout| %>
+  <% presenter = WorkoutPresenter.new(workout:) %>
+  <%= link_to workout, class: "panel block transition active:scale-[.99]" do %>
+    <span class="flex items-start justify-between gap-3">
+      <strong class="text-lg"><%= presenter.title %></strong>
+      <% if workout.planned? %><span class="badge badge-accent shrink-0">Faltan pesos</span><% end %>
+    </span>
+    <span class="quiet block text-sm"><%= presenter.subtitle %></span>
+    <span class="mt-2 block"><%= workout.items.map { |item| item.exercise.name }.uniq.to_sentence %></span>
+  <% end %>
+<% end %>

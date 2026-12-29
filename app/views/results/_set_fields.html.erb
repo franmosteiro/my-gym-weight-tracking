@@ -1,0 +1,5 @@
+<div data-rows-target="row" class="grid grid-cols-[1fr_1fr_auto] items-center gap-2">
+  <label class="input w-full text-base"><%= number_field_tag "#{name}[reps]", reps, id: nil, min: 1, inputmode: "numeric" %><span class="quiet text-sm">reps</span></label>
+  <label class="input w-full text-base"><%= number_field_tag "#{name}[kg]", kg && KgFormatter.call(kg:, unit: "").tr(",", "."), id: nil, min: 0.25, step: 0.25, inputmode: "decimal" %><span class="quiet text-sm">kg</span></label>
+  <button type="button" class="btn btn-ghost btn-square" aria-label="Quitar serie" data-action="rows#remove">✕</button>
+</div>

@@ -1,0 +1,14 @@
+<nav aria-label="Secciones" class="dock dock-md border-t border-base-300 bg-base-100 pb-[env(safe-area-inset-bottom)]">
+  <%= link_to root_path, class: ["text-primary dock-active": controller_name == "calculator"], aria: { current: ("page" if controller_name == "calculator") } do %>
+    <svg viewBox="0 0 24 24" class="size-6 fill-none stroke-current stroke-2" aria-hidden="true"><path d="M3 12h2m14 0h2M9 12h6M5 8v8M8 5v14m8-14v14m3-11v8" stroke-linecap="round"/></svg>
+    <span class="text-sm">Calcular</span>
+  <% end %>
+  <%= link_to workouts_path, class: ["text-primary dock-active": controller_name.in?(%w[workouts results])], aria: { current: ("page" if controller_name.in?(%w[workouts results])) } do %>
+    <svg viewBox="0 0 24 24" class="size-6 fill-none stroke-current stroke-2" aria-hidden="true"><path d="M4 9h16M8 3v4m8-4v4M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm4 9 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="text-sm">Clases</span>
+  <% end %>
+  <%= link_to exercises_path, class: ["text-primary dock-active": controller_name.in?(%w[exercises marks])], aria: { current: ("page" if controller_name.in?(%w[exercises marks])) } do %>
+    <svg viewBox="0 0 24 24" class="size-6 fill-none stroke-current stroke-2" aria-hidden="true"><path d="M4 18 10 11l4 4 6-8m0 0h-5m5 0v5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="text-sm">Progreso</span>
+  <% end %>
+</nav>

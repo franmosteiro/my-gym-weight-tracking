@@ -1,0 +1,35 @@
+<h1>Peso de hoy</h1>
+
+<nav aria-label="Ejercicio" class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+  <% @calculator.exercises.each do |exercise| %>
+    <%= link_to exercise.name, root_path(exercise: exercise.slug), class: ["btn shrink-0", exercise == @calculator.exercise ? "btn-primary" : "bg-base-100"], aria: { current: ("true" if exercise == @calculator.exercise) } %>
+  <% end %>
+</nav>
+
+<div data-controller="percentage" class="flex scroll-mt-4 flex-col gap-4">
+  <%= form_with url: root_path, method: :get, data: { percentage_target: "form", turbo_frame: "load" }, class: "contents" do |form| %>
+    <%= form.hidden_field :exercise, value: @calculator.exercise.slug %>
+    <section class="panel flex flex-col gap-5">
+      <div class="grid grid-cols-[3.5rem_1fr_3.5rem] gap-2">
+        <button type="button" class="btn h-14 text-2xl" aria-label="Bajar 5 %" data-action="percentage#step" data-percentage-by-param="-5">−</button>
+        <label class="input h-14 w-full text-2xl font-bold">
+          <%= form.number_field :percentage, value: @calculator.percentage_text.tr(",", "."), min: 5, max: 120, step: 0.5, inputmode: "decimal", class: "text-center", aria: { label: "Porcentaje" }, data: { percentage_target: "input", action: "input->percentage#submit" } %>
+          <span class="quiet text-lg">%</span>
+        </label>
+        <button type="button" class="btn h-14 text-2xl" aria-label="Subir 5 %" data-action="percentage#step" data-percentage-by-param="5">+</button>
+      </div>
+      <%= render "load", calculator: @calculator %>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="col-span-2 flex flex-col gap-1 text-sm"><span class="quiet">Calcular sobre</span>
+          <%= form.select :base, options_for_select(@calculator.base_options, @calculator.base_index), {}, class: "select w-full text-base", data: { action: "percentage#submit" } %>
+        </label>
+        <label class="flex flex-col gap-1 text-sm"><span class="quiet">Barra</span>
+          <%= form.select :bar, options_for_select([["20 kg", 20.0], ["15 kg", 15.0], ["10 kg", 10.0]], @calculator.bar), {}, class: "select w-full text-base", data: { action: "percentage#submit" } %>
+        </label>
+        <label class="flex flex-col gap-1 text-sm"><span class="quiet">Redondear a</span>
+          <%= form.select :step, options_for_select([["2,5 kg", 2.5], ["5 kg", 5.0]], @calculator.step), {}, class: "select w-full text-base", data: { action: "percentage#submit" } %>
+        </label>
+      </div>
+    </section>
+  <% end %>
+</div>

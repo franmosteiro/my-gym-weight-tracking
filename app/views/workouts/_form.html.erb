@@ -1,0 +1,17 @@
+<%= form_with model: workout, data: { controller: "rows" }, class: "flex flex-col gap-4" do |form| %>
+  <section class="panel grid grid-cols-2 gap-3">
+    <label class="flex flex-col gap-1 text-sm">Fecha<%= form.date_field :date, required: true, class: "input w-full text-base" %></label>
+    <label class="flex flex-col gap-1 text-sm">Semana del ciclo<%= form.select :week, [["1 · descarga", 1], 2, 3, 4, 5, 6], { include_blank: "Sin indicar" }, class: "select w-full text-base" %></label>
+    <label class="col-span-2 flex flex-col gap-1 text-sm">Ejercicio principal<%= form.collection_select :main_exercise_id, Exercise.where(main: true).order(:position), :id, :name, { include_blank: "Ninguno" }, class: "select w-full text-base" %></label>
+    <label class="col-span-2 flex flex-col gap-1 text-sm">Notas<%= form.text_area :notes, rows: 2, class: "textarea w-full text-base" %></label>
+  </section>
+  <div data-rows-target="list" class="flex flex-col gap-4">
+    <%= form.fields_for :items do |item_form| %><%= render "item_fields", form: item_form %><% end %>
+  </div>
+  <template data-rows-target="template">
+    <%= form.fields_for :items, WorkoutItem.new, child_index: "NEW_ROW" do |item_form| %><%= render "item_fields", form: item_form %><% end %>
+  </template>
+  <button type="button" class="btn" data-action="rows#add">Añadir ejercicio</button>
+  <%= form.submit "Guardar clase", class: "btn btn-primary btn-lg" %>
+<% end %>
+<%= render "shared/exercise_options" %>
