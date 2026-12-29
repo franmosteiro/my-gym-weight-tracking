@@ -22,19 +22,33 @@ After that, use `bin/dev`. Other devices on the same network need a password:
 APP_PASSWORD=choose-one bin/dev -b 0.0.0.0
 ```
 
-To reach it from the gym, join the computer and the phone to the same private
-tailnet and publish the local port over it:
+Your classes and marks live in `storage/development.sqlite3`, which is not in git. Copy it somewhere safe now and then:
 
 ```sh
-APP_PASSWORD=choose-one bin/dev
-tailscale serve --bg 3000
+bin/rails db:backup    # writes storage/backups/<date>.sqlite3, app running or not
 ```
 
-The app answers at `https://<computer>.<tailnet>.ts.net`, with a certificate and
-only for your own devices. The tailnet locks the door and the password locks the
-app, so keep both: the first page on the phone must ask for the password.
+## Deploying
 
-Data and photos live in `storage/development.sqlite3`. That file is not in git, so back it up.
+Anywhere that builds a Dockerfile and mounts a disk:
+
+```sh
+docker build -t mgwt .
+docker run -p 3000:3000 -v mgwt:/rails/storage \
+  -e SECRET_KEY_BASE=... -e APP_PASSWORD=... mgwt
+```
+
+| Variable | What happens without it |
+| --- | --- |
+| `SECRET_KEY_BASE` | The app does not boot: this repository has no `master.key`. Generate it once with `openssl rand -hex 64` and keep it. |
+| `APP_PASSWORD` | Every page answers 403, because only the container itself counts as local. |
+
+Two requirements that are easy to get wrong:
+
+- **`storage/` has to be a persistent volume.** Every class and every weight is one file inside it. On an ephemeral disk you lose the lot on each deploy.
+- **Something has to terminate TLS in front.** Production sets `force_ssl` and `assume_ssl`, so it expects a proxy that speaks HTTPS.
+
+Migrations run on boot. To move the data, copy a backup over `storage/production.sqlite3` with the app stopped.
 
 ## Checks
 
