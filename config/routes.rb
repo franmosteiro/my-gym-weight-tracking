@@ -5,6 +5,7 @@ Rails.application.routes.draw do
 
   resources :workouts do
     resource :results, only: [:edit, :update]
+    resource :photo, only: :show
   end
   resources :exercises, only: [:index, :show, :edit, :update], param: :slug
   resources :marks, only: [:new, :create, :destroy]

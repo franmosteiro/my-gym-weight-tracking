@@ -86,3 +86,8 @@
     transition: none !important;
   }
 }
+
+.photo-zoomed {
+  width: 250%;
+  cursor: zoom-out;
+}

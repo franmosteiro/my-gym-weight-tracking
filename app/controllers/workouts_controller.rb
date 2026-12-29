@@ -54,7 +54,7 @@ class WorkoutsController < ApplicationController
   def workout_params
     params.expect(
       workout: [
-        :date, :week, :main_exercise_id, :notes,
+        :date, :week, :main_exercise_id, :notes, :photo,
         { items_attributes: [[:id, :exercise_name, :block, :sets, :reps, :pct, :notes, :_destroy]] }
       ]
     ).to_h
