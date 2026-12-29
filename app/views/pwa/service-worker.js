@@ -1,4 +1,4 @@
-const CACHE = "mis-pesos-v1";
+const CACHE = "mgwt-v1";
 const NETWORK_TIMEOUT_MS = 5000;
 
 self.addEventListener("install", (event) => {
