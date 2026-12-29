@@ -1,16 +1,15 @@
 # frozen_string_literal: true
 
 class LinkExerciseOperation < ApplicationOperation
-  private attr_reader(:exercise, :main_exercise_id, :main_percentage)
+  private attr_reader(:exercise, :main_exercise_id)
 
-  def initialize(exercise:, main_exercise_id:, main_percentage:)
+  def initialize(exercise:, main_exercise_id:)
     @exercise = exercise
     @main_exercise_id = main_exercise_id
-    @main_percentage = main_percentage
   end
 
   def call
-    return Success({ exercise: }) if exercise.update(main_exercise_id:, main_percentage:)
+    return Success({ exercise: }) if exercise.update(main_exercise_id:)
 
     Failure(exercise.errors.full_messages.to_sentence)
   end

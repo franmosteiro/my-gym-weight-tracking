@@ -12,35 +12,36 @@ RSpec.describe "Exercises" do
     post(marks_path, params: { exercise_name: exercise.name, mark: { kind: "rm", reps: 1, kg:, date: Date.current } })
   end
 
-  def link(exercise, main_exercise_id:, main_percentage:)
-    patch(exercise_path(exercise.slug), params: { exercise: { main_exercise_id:, main_percentage: } })
+  def link(exercise, main_exercise_id:)
+    patch(exercise_path(exercise.slug), params: { exercise: { main_exercise_id: } })
   end
 
-  it "raises the linked exercise when its main lift improves" do
+  it "uses the one rep max of the main lift for the percentages of a linked exercise" do
     save_record(deadlift, 200)
+    save_record(hip_thrust, 300)
     get(root_path(exercise: "hip-thrust", percentage: 50))
 
-    expect(response.body).to include("Exacto: 122 kg", "122 % de peso muerto")
+    expect(response.body).to include("Exacto: 100 kg", "Peso muerto: 1RM 200 kg")
   end
 
-  it "prefers a dated record of its own over the estimate" do
+  it "keeps the own record of a linked exercise for its progress" do
     save_record(hip_thrust, 210)
 
-    expect(hip_thrust.reload).to have_attributes(current_one_rep_max: 210, estimated?: false)
+    expect(hip_thrust.reload.own_one_rep_max).to eq(210)
   end
 
-  it "links a new exercise to a main lift so it can use percentages" do
-    lunges = Exercise.find_by!(slug: "lunges-barra")
-    link(lunges, main_exercise_id: deadlift.id, main_percentage: 50)
+  it "links another exercise to a main lift" do
     save_record(deadlift, 200)
+    clean = Exercise.find_by!(slug: "clean-press")
+    link(clean, main_exercise_id: deadlift.id)
 
-    expect(lunges.reload.current_one_rep_max).to eq(100)
+    expect(clean.reload.training_one_rep_max).to eq(200)
   end
 
-  it "asks for the percentage of the main lift" do
-    link(hip_thrust, main_exercise_id: deadlift.id, main_percentage: "")
+  it "refuses to link a main lift" do
+    link(deadlift, main_exercise_id: Exercise.find_by!(slug: "sentadilla").id)
 
     expect(response).to have_http_status(:unprocessable_content)
-    expect(hip_thrust.reload.main_percentage).to eq(122)
+    expect(deadlift.reload.main_exercise).to be_nil
   end
 end

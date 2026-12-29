@@ -13,15 +13,9 @@ class CreateMarkOperation < ApplicationOperation
       result = FindOrCreateExerciseOperation.call(name: exercise_name)
       return result if result.failure?
 
-      Success({ mark: create_mark(result.value!.fetch(:exercise)) })
+      Success({ mark: result.value!.fetch(:exercise).marks.create!(attributes) })
     end
   rescue ActiveRecord::RecordInvalid => e
     Failure(e.record.errors.full_messages.to_sentence)
-  end
-
-  private
-
-  def create_mark(exercise)
-    exercise.marks.create!(attributes).tap { |mark| exercise.update!(uses_rm: true) if mark.rm? }
   end
 end

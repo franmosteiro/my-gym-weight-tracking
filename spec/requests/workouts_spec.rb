@@ -33,6 +33,14 @@ RSpec.describe "Workouts" do
     expect(workout.items.map(&:target)).to eq([105, nil])
   end
 
+  it "uses the main lift of the class for an exercise without one" do
+    items_attributes["1"][:pct] = 50
+    main_exercise_id = Exercise.find_by!(slug: "peso-muerto").id
+    post(workouts_path, params: { workout: { date: Date.current, main_exercise_id:, items_attributes: } })
+
+    expect(Workout.sole.items.map(&:target)).to eq([105, 80])
+  end
+
   it "records the results and suggests a new record" do
     workout = plan_workout
     record_results(workout, first_kg: 110)

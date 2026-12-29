@@ -3,8 +3,7 @@
 <%= form_with model: @exercise, url: exercise_path(@exercise.slug), class: "flex flex-col gap-4" do |form| %>
   <section class="panel flex flex-col gap-3">
     <label class="flex flex-col gap-1 text-sm">Principal<%= form.collection_select :main_exercise_id, Exercise.main_lifts, :id, :name, { include_blank: "Ninguno" }, class: "select w-full text-base" %></label>
-    <label class="flex flex-col gap-1 text-sm">% del RM del principal<%= form.number_field :main_percentage, min: 1, max: 300, step: 0.5, inputmode: "decimal", class: "input w-full text-base" %></label>
-    <p class="quiet text-sm">Con esto se estima tu RM en este ejercicio. Si guardas un récord propio con fecha, manda el récord.</p>
+    <p class="quiet text-sm">Los porcentajes de este ejercicio se calculan sobre el RM del principal. Con «Ninguno», sobre su propio RM o, si no tiene, sobre el principal de la clase.</p>
   </section>
   <%= form.submit "Guardar", class: "btn btn-primary btn-lg" %>
 <% end %>

@@ -7,7 +7,6 @@ class Workout < ApplicationRecord
   has_many :items, -> { order(:position) }, class_name: "WorkoutItem", inverse_of: :workout, dependent: :destroy
   accepts_nested_attributes_for :items, allow_destroy: true
 
-  validates :uid, uniqueness: true, allow_nil: true
   validates :date, presence: true
   validates :week, inclusion: { in: 1..6 }, allow_nil: true
 end

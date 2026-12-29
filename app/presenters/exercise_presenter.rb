@@ -18,21 +18,19 @@ class ExercisePresenter
   end
 
   def headline
-    return KgFormatter.call(kg: exercise.current_one_rep_max, precision: 1) if by_one_rep_max?
+    return KgFormatter.call(kg: exercise.own_one_rep_max, precision: 1) if by_one_rep_max?
 
     KgFormatter.call(kg: points.last.kg) if points.any?
   end
 
   def headline_label
-    return "Último peso" unless by_one_rep_max?
-
-    exercise.estimated? ? "1RM estimado" : "1RM"
+    by_one_rep_max? ? "1RM" : "Último peso"
   end
 
-  def main_lift_text
-    return "Sin principal: su % necesita un récord propio" unless main_exercise
+  def percentage_source_text
+    return "% sobre el RM de #{main_exercise.name.downcase_first}" if main_exercise
 
-    "#{KgFormatter.call(kg: exercise.main_percentage, unit: " %")} de #{main_exercise.name.downcase_first}"
+    by_one_rep_max? ? "% sobre su propio RM" : "% sobre el principal de la clase"
   end
 
   def points

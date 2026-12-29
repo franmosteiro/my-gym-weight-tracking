@@ -4,7 +4,7 @@
     <h1><%= @exercise.name %></h1>
     <p class="quiet"><%= [@exercise.equip, @exercise.how].compact_blank.join(". ").upcase_first %></p>
     <% unless @exercise.main %>
-      <p class="text-sm"><%= @exercise.main_lift_text %> · <%= link_to "Cambiar", edit_exercise_path(@exercise.slug), class: "link inline-block py-2 font-semibold" %></p>
+      <%= link_to @exercise.percentage_source_text, edit_exercise_path(@exercise.slug), class: "link inline-block py-2 text-sm", aria: { label: "#{@exercise.percentage_source_text}. Cambiar" } %>
     <% end %>
   </div>
   <%= link_to "Nueva marca", new_mark_path(exercise_name: @exercise.name), class: "btn btn-primary shrink-0" %>

@@ -39,7 +39,7 @@ class SaveWorkoutPlanOperation < ApplicationOperation
   def plan_target(item)
     return if item.done_sets.any?
 
-    one_rep_max = item.exercise&.current_one_rep_max
+    one_rep_max = item.exercise&.training_one_rep_max || workout.main_exercise&.training_one_rep_max
     item.target = item.pct && one_rep_max && BarLoadCalculator.call(exact_kg: one_rep_max * item.pct.to_f / 100).total
   end
 end
