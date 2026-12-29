@@ -28,27 +28,38 @@ Your classes and marks live in `storage/development.sqlite3`, which is not in gi
 bin/rails db:backup    # writes storage/backups/<date>.sqlite3, app running or not
 ```
 
-## Deploying
+## Deploying on Railway
 
-Anywhere that builds a Dockerfile and mounts a disk:
+Railway builds the included `Dockerfile`. The app uses SQLite, so attach a volume to the web service at `/rails/storage`; this keeps the database across deploys. The Free plan provides 0.5 GB of volume space and the service sleeps when idle.
+
+1. Create a Railway project from this GitHub repository and deploy the service using the repository's `Dockerfile`.
+2. Attach a volume to the service at `/rails/storage`.
+3. Add these service variables:
+
+   | Variable | Value |
+   | --- | --- |
+   | `SECRET_KEY_BASE` | Generate locally with `openssl rand -hex 64`; keep it private. |
+   | `APP_PASSWORD` | A strong password for the app's HTTP Basic prompt. |
+   | `RAILWAY_RUN_UID` | `0`, so the process can write to Railway's root-owned volume. |
+   | `RAILS_MAX_THREADS` | `2`, to keep memory use modest on the Free instance. |
+
+4. Generate a Railway domain for the service and open it on the phone. Sign in with any username and the `APP_PASSWORD` value.
+
+On the first start, `db:prepare` creates the production database and imports the starter data. To use the existing classes and marks from the local database, transfer a consistent backup after the initial deploy:
 
 ```sh
-docker build -t mgwt .
-docker run -p 3000:3000 -v mgwt:/rails/storage \
-  -e SECRET_KEY_BASE=... -e APP_PASSWORD=... mgwt
+bin/rails db:backup
 ```
 
-| Variable | What happens without it |
-| --- | --- |
-| `SECRET_KEY_BASE` | The app does not boot: this repository has no `master.key`. Generate it once with `openssl rand -hex 64` and keep it. |
-| `APP_PASSWORD` | Every page answers 403, because only the container itself counts as local. |
+Stop the Railway service, then upload the printed backup path to the attached volume as `production.sqlite3`:
 
-Two requirements that are easy to get wrong:
+```sh
+railway volume files --volume <volume-name> upload <backup-path> /production.sqlite3 --overwrite
+```
 
-- **`storage/` has to be a persistent volume.** Every class and every weight is one file inside it. On an ephemeral disk you lose the lot on each deploy.
-- **Something has to terminate TLS in front.** Production sets `force_ssl` and `assume_ssl`, so it expects a proxy that speaks HTTPS.
+Start the Railway service again. The database backup is kept in `storage/backups/`, which is ignored by git. Never commit the live database or its backups.
 
-Migrations run on boot. To move the data, copy a backup over `storage/production.sqlite3` with the app stopped.
+Railway volumes persist data, but Free plan volumes do not get an automatic backup schedule. Create manual volume backups in Railway periodically; `bin/rails db:backup` only backs up the local development database.
 
 ## Checks
 

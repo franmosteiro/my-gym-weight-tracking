@@ -27,9 +27,11 @@ This chat is only for improving the app. The user enters classes, weights and re
 
 ## Access
 
-- The app runs on the user's own computer. No third-party hosting, so there is no account, no sign up and no mailer.
-- `APP_PASSWORD` turns on HTTP basic. Without it only the computer itself gets in. Forgetting the password means changing the variable.
-- A tailnet carries it to the phone, and `config.hosts` allows `.ts.net` in development.
+- The user has chosen Railway for cloud hosting. The app uses a Railway volume mounted at `/rails/storage` for SQLite.
+- `APP_PASSWORD` turns on HTTP Basic. Set it in Railway's service variables; without it only local requests get in.
+- `SECRET_KEY_BASE` is generated locally and stored only as a Railway secret, never committed.
+- Railway's public domain serves the app over HTTPS. The user opens it from the phone and can add it to the home screen.
+- The local live database is ignored by git. Preserve it when preparing a Railway import; never reset or reseed it.
 
 ## Training plan
 
