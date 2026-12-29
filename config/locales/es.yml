@@ -16,12 +16,6 @@ es:
       weekday: "%A, %-d de %B"
       short_with_year: "%-d %b %Y"
   activerecord:
-    errors:
-      models:
-        workout_photo:
-          attributes:
-            data:
-              not_a_small_jpeg: debe ser un JPEG de menos de 1 MB
     attributes:
       exercise:
         name: Nombre
@@ -35,10 +29,6 @@ es:
       workout:
         date: Fecha
         week: Semana
-      workout/photo:
-        data: Foto
-      workout_photo:
-        data: Foto
       workout/items:
         exercise: Ejercicio
         sets: Series

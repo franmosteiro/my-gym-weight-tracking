@@ -19,9 +19,9 @@ This chat is only for improving the app. The user enters classes, weights and re
 
 ## Photos
 
-- `photo_controller.js` shrinks the photo to 1600 px and about 400 KB before the upload, which also drops its location. The server rejects anything other than a JPEG under 1 MB.
-- `workout_photos` keeps it inside SQLite, so the backup is a single file.
-- The app does not read the photo yet. The user types the exercises with the photo in view. Do not add paid APIs unless asked.
+- The photo never leaves the device that took it. `photo_controller.js` only shows it through an object URL, so the user types the exercises with it in view.
+- The file input carries no `name`, so nothing is uploaded and nothing is stored. There is no photo table and no photo route.
+- Reading the photo is still to come, through OCR on the device. Do not add paid APIs unless asked.
 
 ## Access
 

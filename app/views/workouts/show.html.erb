@@ -34,4 +34,3 @@
   <%= link_to "Editar ejercicios", edit_workout_path(@workout), class: "btn grow" %>
   <%= button_to "Borrar", @workout, method: :delete, class: "btn btn-ghost text-error", data: { turbo_confirm: "¿Borrar esta clase?" } %>
 </div>
-<% if @workout.photo %><%= render "photo", photo: @workout.photo, class: "rounded-box" %><% end %>

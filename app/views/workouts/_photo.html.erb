@@ -1,5 +1,0 @@
-<div data-controller="zoom" data-zoom-zoomed-class="photo-zoomed" class="overflow-auto overscroll-contain <%= local_assigns[:class] %>">
-  <button type="button" class="block w-full cursor-zoom-in" aria-label="Ampliar la foto" aria-pressed="false" data-action="zoom#toggle">
-    <img data-zoom-target="image" data-photo-target="preview" alt="Foto de la clase" class="block w-full max-w-none" <% if photo&.persisted? %>src="<%= workout_photo_path(photo.workout, version: photo.updated_at.to_i) %>"<% end %>>
-  </button>
-</div>

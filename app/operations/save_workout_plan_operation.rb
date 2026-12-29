@@ -10,8 +10,7 @@ class SaveWorkoutPlanOperation < ApplicationOperation
 
   def call
     Workout.transaction do
-      workout.assign_attributes(**attributes.except(:items_attributes, :photo), items_attributes:)
-      attach_photo if attributes[:photo]
+      workout.assign_attributes(**attributes.except(:items_attributes), items_attributes:)
       workout.items.each { |item| plan_target(item) }
       workout.save!
     end
@@ -21,11 +20,6 @@ class SaveWorkoutPlanOperation < ApplicationOperation
   end
 
   private
-
-  def attach_photo
-    photo = workout.photo || workout.build_photo
-    photo.data = attributes.fetch(:photo).read
-  end
 
   def items_attributes
     item_rows.map.with_index do |item, position|

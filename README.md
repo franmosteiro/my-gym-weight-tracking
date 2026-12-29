@@ -5,7 +5,7 @@ A personal app to track strength classes, records and percentage-based loads. Ra
 - **Calculator:** the load and the plates per side for any percentage of a one rep max (RM).
 - **Linked exercises:** secondary lifts estimate their RM as a percentage of their main lift (squat, bench press or deadlift) until you save a record of their own. You can change it on each exercise page.
 - **Classes:** first the exercises, then the weights. The app points out possible records.
-- **Class photo:** the browser shrinks it to a few hundred KB and the database keeps it with the class.
+- **Class photo:** pick it and it stays on screen while you type. Nothing is uploaded, so it never leaves the phone.
 - **Progress:** history, improvement and monthly pace of each exercise.
 
 ## Getting started

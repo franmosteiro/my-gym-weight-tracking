@@ -6,11 +6,15 @@
     <label class="col-span-2 flex flex-col gap-1 text-sm">Notas<%= form.text_area :notes, rows: 2, class: "textarea w-full text-base" %></label>
   </section>
   <section class="panel flex flex-col gap-2">
-    <label class="flex flex-col gap-1 text-sm">Foto de la clase<%= form.file_field :photo, accept: "image/*", class: "file-input w-full text-base", data: { photo_target: "input", action: "photo#compress" } %></label>
-    <p data-photo-target="status" role="status" class="quiet text-sm">Opcional. Se reduce antes de subirla y se queda a la vista mientras apuntas.</p>
+    <label class="flex flex-col gap-1 text-sm">Foto de la clase<input type="file" accept="image/*" class="file-input w-full text-base" data-photo-target="input" data-action="photo#show"></label>
+    <p class="quiet text-sm">Opcional. No se sube ni se guarda: se queda a la vista en este móvil mientras apuntas.</p>
   </section>
-  <div data-photo-target="panel" class="sticky top-2 z-10" <%= "hidden" unless workout.photo&.persisted? %>>
-    <%= render "photo", photo: workout.photo, class: "max-h-[30dvh] rounded-box bg-base-300 shadow-lg" %>
+  <div data-photo-target="panel" class="sticky top-2 z-10" hidden>
+    <div data-controller="zoom" data-zoom-zoomed-class="photo-zoomed" class="max-h-[30dvh] overflow-auto overscroll-contain rounded-box bg-base-300 shadow-lg">
+      <button type="button" class="block w-full cursor-zoom-in" aria-label="Ampliar la foto" aria-pressed="false" data-action="zoom#toggle">
+        <img data-zoom-target="image" data-photo-target="preview" alt="Foto de la clase" class="block w-full max-w-none">
+      </button>
+    </div>
   </div>
   <div data-rows-target="list" class="flex flex-col gap-4">
     <%= form.fields_for :items do |item_form| %><%= render "item_fields", form: item_form %><% end %>
