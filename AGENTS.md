@@ -1,6 +1,8 @@
 # Mis pesos
 
-A personal Rails app. Reply to the user in Spanish. The interface is in Spanish; code and Markdown files are in English.
+A personal Rails app. `CLAUDE.md` and `GEMINI.md` are symlinks to this file, so every assistant reads the same instructions.
+
+Spanish is only spoken in the chat with the user. Everything written in the repository is in English: documentation, commit messages, identifiers, specs and anything else. The single exception is what the user reads on screen, which stays in Spanish and lives in `config/locales/es.yml`.
 
 This chat is only for improving the app. The user enters classes, weights and records in the app.
 
@@ -55,7 +57,7 @@ The final goal is for the user to train without group classes. The app does not 
 
 Trunk based: commits go straight to `main`, without branches or pull requests. If the session cannot push to `main`, say so and do not leave branches open without telling the user.
 
-Every commit has the user and Claude as co-authors:
+Every commit has the user and the assistant as co-authors. The assistant adds its own line, naming the model that did the work:
 
 ```
 Co-Authored-By: franmosteiro <472981+franmosteiro@users.noreply.github.com>
