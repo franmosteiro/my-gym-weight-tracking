@@ -17,6 +17,12 @@ Este chat sirve solo para mejorar la app. Las clases, los pesos y las marcas los
 - `db/import/original-notes.md` es la fuente de las marcas sin fecha. No se edita.
 - El repo es público: nada de fotos, nombre del gimnasio ni datos de otras personas.
 
+## Fotos
+
+- `photo_controller.js` reduce la foto a 1600 px y unos 400 KB antes de subirla, y así también pierde la ubicación. El servidor rechaza lo que no sea un JPEG de menos de 1 MB.
+- Se guarda en `workout_photos`, dentro de SQLite: la copia de seguridad es un solo archivo.
+- La app no lee la foto. El usuario apunta los ejercicios con ella a la vista. No añadas API de pago sin que lo pida.
+
 ## Plan propio
 
 El objetivo final es que el usuario entrene sin clases dirigidas. Con al menos un ciclo de 6 semanas registrado (unas 12 clases), la app debe proponer un plan basado en lo registrado: ejercicios, volumen, porcentajes por semana y progresión. Esa sección todavía no existe.
@@ -34,3 +40,11 @@ El objetivo final es que el usuario entrene sin clases dirigidas. Con al menos u
 ## Commits
 
 `type(scope): summary` en inglés, imperativo, 72 caracteres como máximo y un solo tema por commit.
+
+Trunk based: los commits van directos a `main`, sin ramas ni pull requests. Si la sesión no permite subir a `main`, dilo y no dejes ramas abiertas sin avisar.
+
+Cada commit lleva como coautores al usuario y a Claude:
+
+```
+Co-Authored-By: franmosteiro <472981+franmosteiro@users.noreply.github.com>
+```
