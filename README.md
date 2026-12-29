@@ -22,6 +22,18 @@ After that, use `bin/dev`. Other devices on the same network need a password:
 APP_PASSWORD=choose-one bin/dev -b 0.0.0.0
 ```
 
+To reach it from the gym, join the computer and the phone to the same private
+tailnet and publish the local port over it:
+
+```sh
+APP_PASSWORD=choose-one bin/dev
+tailscale serve --bg 3000
+```
+
+The app answers at `https://<computer>.<tailnet>.ts.net`, with a certificate and
+only for your own devices. The tailnet locks the door and the password locks the
+app, so keep both: the first page on the phone must ask for the password.
+
 Data and photos live in `storage/development.sqlite3`. That file is not in git, so back it up.
 
 ## Checks

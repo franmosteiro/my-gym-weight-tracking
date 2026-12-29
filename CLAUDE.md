@@ -23,6 +23,12 @@ This chat is only for improving the app. The user enters classes, weights and re
 - `workout_photos` keeps it inside SQLite, so the backup is a single file.
 - The app does not read the photo yet. The user types the exercises with the photo in view. Do not add paid APIs unless asked.
 
+## Access
+
+- The app runs on the user's own computer. No third-party hosting, so there is no account, no sign up and no mailer.
+- `APP_PASSWORD` turns on HTTP basic. Without it only the computer itself gets in. Forgetting the password means changing the variable.
+- A tailnet carries it to the phone, and `config.hosts` allows `.ts.net` in development.
+
 ## Training plan
 
 The final goal is for the user to train without group classes. Once at least one 6-week cycle is logged (about 12 classes), the app should propose a plan based on it: exercises, volume, percentages per week and progression. That section does not exist yet.

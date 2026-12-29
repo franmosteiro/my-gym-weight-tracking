@@ -9,6 +9,8 @@ Rails.application.configure do
 
   config.consider_all_requests_local = true
 
+  config.hosts << ".ts.net"
+
   config.server_timing = true
 
   if Rails.root.join("tmp", "caching-dev.txt").exist?
