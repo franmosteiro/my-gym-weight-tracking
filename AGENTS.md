@@ -1,4 +1,4 @@
-# Mis pesos
+# Gym Weight Tracker
 
 A personal Rails app. `CLAUDE.md` and `GEMINI.md` are symlinks to this file, so every assistant reads the same instructions.
 

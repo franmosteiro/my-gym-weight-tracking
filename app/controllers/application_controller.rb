@@ -14,7 +14,7 @@ class ApplicationController < ActionController::Base
   end
 
   def require_password(password)
-    authenticate_or_request_with_http_basic("Mis pesos") do |_user, given|
+    authenticate_or_request_with_http_basic("Gym Weight Tracker") do |_user, given|
       ActiveSupport::SecurityUtils.secure_compare(given, password)
     end
   end

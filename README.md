@@ -1,4 +1,4 @@
-# Mis pesos
+# Gym Weight Tracker
 
 A personal app to track strength classes, records and percentage-based loads. Rails 8, SQLite, Hotwire, Tailwind and daisyUI. The interface is in Spanish.
 
